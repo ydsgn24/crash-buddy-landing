@@ -1,0 +1,272 @@
+/* Accident Help (thecrashbuddy.com) — only the blocks this site adds.
+   Everything else (header, buttons, type, FAQ, dialogs, footer) comes from /styles.css,
+   so both Crash Buddy sites read as one brand. */
+
+/* ---------- Buttons ---------- */
+.btn--light { background: #f1f2f3; background-image: none; color: var(--ink); }
+.btn--light:hover { background: #e9eaec; }
+.btn--glass { background: rgba(255, 255, 255, .12); background-image: none; color: #fff; }
+.btn--glass:hover { background: rgba(255, 255, 255, .2); }
+
+/* ---------- Header: language, phone ---------- */
+.ah .nav__actions { width: auto; gap: 16px; }
+.ah-lang { display: inline-flex; padding: 3px; border-radius: 99px; background: #f1f2f3; }
+.ah-lang a { padding: 6px 10px; border-radius: 99px; font-size: 13px; font-weight: 500; line-height: 1; color: var(--muted); }
+.ah-lang a[aria-current] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.ah-lang a:not([aria-current]):hover { color: var(--ink); }
+.header.on-dark .ah-lang { background: rgba(255, 255, 255, .12); }
+.header.on-dark .ah-lang a { color: rgba(255, 255, 255, .7); }
+.header.on-dark .ah-lang a[aria-current] { background: rgba(255, 255, 255, .9); color: var(--ink); }
+.ah-phone { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ah-call-mini { display: none; }
+
+/* ---------- Hero ---------- */
+.ah-live {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px;
+  padding: 8px 16px 8px 12px; border-radius: 99px; background: var(--accent-soft);
+  color: var(--accent-deep); font-size: 14px; font-weight: 500; line-height: 1.2;
+}
+.ah-live i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.ah-live i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: ah-ping 2s ease-out infinite; }
+@keyframes ah-ping { 0% { opacity: .8; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.8); } }
+.ah-hero .hero__lead { max-width: 520px; }
+.ah-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.ah-hero__actions .btn { min-width: 220px; }
+.ah-coverage { margin-top: 32px; font-size: 16px; line-height: 1.35; color: var(--ink); }
+/* language switch inside the phone menu */
+.ah-lang--menu { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 16px; margin: 24px 0 16px; border-radius: 99px; background: var(--surface); }
+.ah-lang__label { font-size: 15px; color: var(--muted); }
+.ah-lang__seg { display: inline-flex; padding: 3px; border-radius: 99px; background: #e9eaec; }
+.ah-lang--menu a { padding: 10px 16px; font-size: 15px; }
+
+.ah-hero__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 40px; }
+.ah-chip {
+  /* the same mint pill as "24/7 accident assistance" above the title */
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 10px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent-deep); font-size: 14px; font-weight: 500; line-height: 1.2;
+  opacity: 0; transform: translateY(10px); animation: ah-chip .6s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+.ah-chip:nth-child(1) { animation-delay: .5s; }
+.ah-chip:nth-child(2) { animation-delay: 1.1s; }
+.ah-chip:nth-child(3) { animation-delay: 1.7s; }
+.ah-chip i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 12px no-repeat; }
+@keyframes ah-chip { to { opacity: 1; transform: none; } }
+@keyframes ah-ring { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
+
+/* ---------- How it works: six steps ---------- */
+.ah-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: var(--container); margin: 64px auto 0; counter-reset: none; }
+.ah-flow__item { display: flex; flex-direction: column; padding: 8px 8px 28px; border-radius: 20px; background: var(--surface); }
+.ah-flow__item img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.ah-flow__n { margin: 24px 16px 0; font-size: 14px; font-weight: 500; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.ah-flow__item h3 { margin: 8px 16px 0; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+.ah-flow__item p { margin: 8px 16px 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+
+/* ---------- What kind of accident: tabs + one case ---------- */
+.ah-tabs {
+  display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 48px auto 0; padding: 4px;
+  border-radius: 99px; background: #f1f2f3; overflow-x: auto; scrollbar-width: none;
+}
+.ah-tabs::-webkit-scrollbar { display: none; }
+.ah-tab { flex: none; padding: 12px 20px; border-radius: 99px; font-size: 15px; font-weight: 500; line-height: 1.2; color: var(--muted); white-space: nowrap; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.ah-tab:hover { color: var(--ink); }
+.ah-tabs { position: relative; }
+.ah-tab { position: relative; z-index: 1; }
+.ah-tab[aria-selected="true"] { color: var(--ink); }
+/* the white pill slides from tab to tab (moved in accident.js); without JS the selected tab is simply white */
+.ah-tabs__pill { position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 99px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); transition: transform .45s cubic-bezier(.3, .8, .2, 1), width .45s cubic-bezier(.3, .8, .2, 1); will-change: transform; }
+.ah-tabs:not(.has-pill) .ah-tab[aria-selected="true"] { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+.ah-tabs:not(.has-pill) .ah-tabs__pill { display: none; }
+.ah-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ah-case { display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px; max-width: var(--container); margin: 24px auto 0; padding: 8px; border-radius: 24px; background: var(--surface); }
+.ah-case[hidden] { display: none; }
+.ah-case.is-in { animation: ah-case .45s cubic-bezier(.2, .8, .2, 1); }
+.ah-case.is-out { opacity: 0; transform: translateY(-6px); transition: opacity .16s ease, transform .16s ease; }
+@keyframes ah-case { from { opacity: 0; transform: translateY(10px); } }
+.ah-case__media { position: relative; min-height: 360px; border-radius: 18px; overflow: hidden; }
+.ah-case__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ah-case__tag { position: absolute; left: 16px; top: 16px; padding: 10px 16px; border-radius: 99px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+.ah-case__body { display: flex; flex-direction: column; gap: 8px; }
+.ah-case__steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; }
+.ah-case__steps li { padding: 24px; border-radius: 18px; background: #fff; }
+.ah-case__n { display: block; font-size: 13px; font-weight: 500; color: var(--accent-strong); text-transform: uppercase; letter-spacing: .04em; }
+.ah-case__steps h3 { margin-top: 10px; font-size: 19px; font-weight: 500; line-height: 1.2; }
+.ah-case__steps p { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.ah-case__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; border-radius: 18px; background: var(--accent-soft); }
+.ah-case__cta b { display: block; font-weight: 500; font-size: 17px; color: var(--accent-deep); }
+.ah-case__cta > div > span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--accent-deep); opacity: .8; }
+.ah-case__btns { flex: none; display: flex; gap: 8px; }
+.btn--white { background: #fff; background-image: none; color: var(--ink); }
+.btn--white:hover { background: #fff; }
+.ah-legal { max-width: 760px; margin: 24px auto 0; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; }
+
+/* ---------- Dark band ---------- */
+.ah-band { margin-top: 0; }
+.ah-band .ah-hero__actions { margin-top: 8px; }
+.ah-band .team-card__coverage { color: rgba(255, 255, 255, .7); }
+
+/* ---------- Why ---------- */
+.stats .stats__grid { margin-top: 56px; }
+.ah-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: var(--container); margin: 72px auto 0; }
+.ah-why li { padding: 28px; border-radius: 20px; background: var(--surface); }
+.ah-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); }
+.ah-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ah-why h3 { margin-top: 20px; font-size: 20px; font-weight: 500; line-height: 1.2; }
+.ah-why p { margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+
+/* ---------- Stories ---------- */
+.ah-stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: var(--container); margin: 64px auto 0; }
+.ah-story { display: flex; flex-direction: column; padding: 8px 8px 24px; border-radius: 20px; background: var(--surface); transition: transform .35s cubic-bezier(.2, .8, .2, 1), background-color .2s ease; }
+.ah-story:hover { transform: translateY(-4px); background: #eeeff1; }
+.ah-story img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.ah-story__tag { align-self: flex-start; margin: 20px 16px 0; padding: 6px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-deep); font-size: 13px; font-weight: 500; }
+.ah-story h3 { margin: 12px 16px 0; font-size: 20px; font-weight: 500; line-height: 1.2; }
+.ah-story p { margin: 8px 16px 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.ah-center { margin-top: 32px; text-align: center; }
+
+/* ---------- Contact ---------- */
+.ah-contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; max-width: 1408px; margin: 64px auto 0; }
+.ah-contact__info { position: relative; overflow: hidden; border-radius: 24px; background: #011414; color: #fff; }
+.ah-contact__in { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 40px; }
+.ah-live--dark { margin-bottom: 20px; background: rgba(95, 234, 213, .12); color: #5fead5; }
+.ah-contact__phone { font-size: clamp(40px, calc(20px + 2.6vw), 60px); font-weight: 500; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: #fff; transition: color .2s ease; }
+.ah-contact__phone:hover { color: #5fead5; }
+.ah-contact__sub { margin-top: 14px; max-width: 420px; font-size: 17px; line-height: 1.45; color: rgba(255, 255, 255, .7); }
+.ah-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 28px; }
+.ah-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 16px; border-radius: 18px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .08); font-size: 16px; font-weight: 500; color: #fff; transition: background-color .2s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+.ah-tile:hover { background: rgba(255, 255, 255, .14); transform: translateY(-2px); }
+.ah-tile__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); }
+.ah-tile__ic svg, .ah-row-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ah-contact__rows { display: flex; flex-direction: column; gap: 16px; width: 100%; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.ah-contact__rows li { display: flex; align-items: flex-start; gap: 14px; font-size: 16px; line-height: 1.4; }
+.ah-contact__rows a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3); text-underline-offset: 4px; }
+.ah-contact__rows a:hover { text-decoration-color: currentColor; }
+.ah-contact__rows small { display: block; margin-top: 2px; font-size: 14px; color: rgba(255, 255, 255, .6); }
+.ah-row-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .08); color: #5fead5; }
+.ah-contact__cta { margin-top: 28px; }
+/* the map: Google's own place card is pushed above the frame; ours sits on top instead */
+.ah-contact__map { position: relative; min-height: 480px; border-radius: 24px; overflow: hidden; background: var(--surface); isolation: isolate; }
+.ah-contact__map iframe { position: absolute; left: 0; top: -170px; width: 100%; height: calc(100% + 170px); border: 0; filter: grayscale(.55) contrast(.96) brightness(1.03); }
+.ah-contact__map::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); pointer-events: none; }
+.ah-map-card {
+  position: absolute; z-index: 1; right: 20px; bottom: 36px; width: min(320px, calc(100% - 40px));
+  padding: 20px; border-radius: 20px; background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .35);
+}
+.ah-map-card__brand { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; }
+.ah-map-card__brand img { width: 30px; height: auto; }
+.ah-map-card__addr { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.ah-map-card__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* ---------- Get Help dialog ---------- */
+.ah-dlg .cta__inner { gap: 28px; }
+.ah-chips { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 400px; margin: 4px 0 0; padding: 0; border: 0; min-width: 0; }
+.ah-chips legend { float: left; width: 100%; margin-bottom: 10px; padding: 0 4px; font-size: 14px; color: var(--muted); text-align: left; }
+.ah-chips label { position: relative; cursor: pointer; }
+.ah-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ah-chips span { display: inline-flex; padding: 10px 14px; border-radius: 99px; background: var(--surface); border: 1px solid transparent; font-size: 14px; line-height: 1.2; color: var(--ink); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.ah-chips label:hover span { background: #ececee; }
+.ah-chips input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-deep); }
+.ah-chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ah-notes { display: block; min-height: 104px; border-radius: 22px; resize: vertical; line-height: 1.4; }
+.float:has(.ah-notes) .float__line { border-radius: 22px; }
+.float:has(.ah-notes) .float__label { top: 28px; }
+.ah-dlg .cta__note, .ah-dlg .cta__after, .done-dlg .cta__after { color: var(--muted); }
+.ah-dlg .cta__note a, .ah-dlg .cta__after a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.ah-dlg .cta__after, .done-dlg .cta__after { font-size: 14px; }
+.done-dlg .btn--glass { background: var(--surface); color: var(--ink); }
+.ah-done__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+
+/* ---------- FAQ: longer questions wrap (the hover roll keeps one line by default) ---------- */
+.ah .faq__item summary .roll { flex: 1; }
+.ah .faq__item summary .roll__label { white-space: normal; }
+
+/* ---------- Phones: call / help bar ---------- */
+.ah-bar { display: none; }
+
+/* swipe rows (phones): arrows + how far you are */
+.ah-swipe { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .ah-phone { display: none; }
+}
+@media (max-width: 1000px) {
+  /* the call button: bright, right next to the menu */
+  .ah-call-mini { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; margin-right: -10px; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 6px 16px -6px rgba(1, 190, 166, .7); }
+  .ah-call-mini svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+  .ah-call-mini::after { content: ""; position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: ah-ring 2.6s ease-out 1.5s infinite; pointer-events: none; }
+  .ah-call-mini { position: relative; }
+  .ah-flow, .ah-why, .ah-stories { grid-template-columns: repeat(2, 1fr); }
+  .ah-case { grid-template-columns: 1fr; }
+  .ah-case__media { min-height: 0; aspect-ratio: 16 / 9; }
+  .ah-contact { grid-template-columns: 1fr; }
+  .ah-contact__map { min-height: 400px; }
+}
+@media (max-width: 768px) {
+  .ah-hero { margin-top: 48px; }
+  .ah-hero .hero__title { font-size: clamp(36px, 10.6vw, 56px); }
+  .ah-live { margin-bottom: 20px; font-size: 13px; }
+  .ah-hero__actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 400px; margin-top: 28px; }
+  .ah-hero__actions .btn { min-width: 0; }
+  .ah-coverage { margin-top: 32px; font-size: 16px; line-height: 1.35; color: var(--ink); }
+/* language switch inside the phone menu */
+.ah-lang--menu { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 16px; margin: 24px 0 16px; border-radius: 99px; background: var(--surface); }
+.ah-lang__label { font-size: 15px; color: var(--muted); }
+.ah-lang__seg { display: inline-flex; padding: 3px; border-radius: 99px; background: #e9eaec; }
+.ah-lang--menu a { padding: 10px 16px; font-size: 15px; }
+  .ah-hero__chips { margin-top: 28px; }
+  .ah-chip { padding: 8px 12px 8px 10px; font-size: 13px; }
+
+  /* six steps and three stories: a row you swipe through */
+  .ah-flow, .ah-stories {
+    display: flex; gap: 12px; margin: 40px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 4px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none;
+  }
+  .ah-flow::-webkit-scrollbar, .ah-stories::-webkit-scrollbar { display: none; }
+  .ah-flow__item, .ah-story { flex: 0 0 82%; scroll-snap-align: start; }
+  .ah-swipe { display: flex; align-items: center; gap: 12px; max-width: 400px; margin: 20px auto 0; }
+  .ah-swipe__btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--ink); transition: background-color .2s ease, opacity .2s ease; }
+  .ah-swipe__btn:active { background: #e9eaec; }
+  .ah-swipe__btn:disabled { opacity: .35; }
+  .ah-swipe__btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ah-swipe__track { position: relative; flex: 1; height: 4px; border-radius: 99px; background: #ececee; overflow: hidden; }
+  .ah-swipe__track i { position: absolute; left: 0; top: 0; bottom: 0; width: 30%; border-radius: inherit; background: var(--accent); will-change: transform; }
+  /* phones: the scroll reveal only fades and rises — no blur (smoother on mobile GPUs) */
+  .reveal { filter: none !important; }
+
+  /* the accident-type switch sticks under the header while you read the block */
+  .ah-tabs { position: sticky; top: 82px; z-index: 20; margin-top: 32px; justify-content: flex-start; background: #f1f2f3; box-shadow: 0 8px 20px -14px rgba(0, 0, 0, .35); }
+  .ah-case__steps { grid-template-columns: 1fr; }
+  .ah-case__steps li { padding: 20px; }
+  .ah-case__cta { flex-direction: column; align-items: stretch; text-align: center; padding: 20px; }
+  .ah-case__btns { flex-direction: column; }
+  .ah-why { grid-template-columns: 1fr; margin-top: 48px; }
+  .ah-why li { padding: 24px; }
+  .ah-contact__in { padding: 28px 20px; }
+  .ah-tiles { gap: 6px; }
+  .ah-tile { gap: 12px; padding: 12px; font-size: 14px; }
+  .ah-tile__ic { width: 36px; height: 36px; }
+  .ah-contact__cta { width: 100%; }
+
+  /* sticky call / help bar */
+  .ah-bar {
+    position: fixed; z-index: 50; left: 0; right: 0; bottom: 0;
+    display: block;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    pointer-events: none;
+    transform: translateY(110%); transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  .ah-bar .btn { width: 100%; padding: 18px 24px; font-size: 17px; pointer-events: auto; box-shadow: 0 14px 30px -10px rgba(1, 93, 86, .55); }
+  .ah-bar.is-on { transform: none; }
+  body.menu-open .ah-bar { transform: translateY(110%); }
+  body.ah .footer { padding-bottom: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-live i::after { animation: none; }
+  .ah-chip { animation: none; opacity: 1; transform: none; }
+  .ah-call-mini::after { animation: none; }
+  .ah-case.is-in { animation: none; }
+  .ah-story, .ah-bar { transition: none; }
+}
