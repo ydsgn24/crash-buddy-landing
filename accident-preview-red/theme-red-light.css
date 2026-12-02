@@ -49,15 +49,16 @@
 }
 .tr-join__card { background: var(--dark-block); }
 
-/* ---------- Contact card: neutral graphite, not red (client, 2026-12-02); only the icons and the button stay red ---------- */
-.ah-contact__info { background: #18181b; }
-.ah-contact__info .aurora {
-  background:
-    radial-gradient(110% 75% at 30% 112%, #4a4a52 0%, #2a2a2f 38%, rgba(42, 42, 47, 0) 72%),
-    radial-gradient(70% 65% at 100% 105%, #2a2a2f 0%, rgba(42, 42, 47, 0) 70%),
-    linear-gradient(to bottom, #141416 0%, #1c1c20 40%, #26262b 100%);
-}
-.ah-contact__info .aurora__glow { background: radial-gradient(closest-side, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 60%, transparent); }
-.ah-contact__info .aurora__beam { background: linear-gradient(to top, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .12) 32%, rgba(255, 255, 255, .03) 65%, transparent 88%); }
-.ah-contact__info .ah-live--dark { background: rgba(255, 255, 255, .08); color: #fff; }
-.ah-contact__info .ah-row-ic { color: #fff; }
+/* ---------- Contact card: plain light grey like the other cards, no gradient (client, 2026-12-02); only the icons and the button stay red ---------- */
+.ah-contact__info { background: var(--surface); color: var(--ink); }
+.ah-contact__info .aurora { display: none; }
+.ah-contact__info .ah-live--dark { background: var(--accent-soft); color: var(--accent-deep); }
+.ah-contact__phone { color: var(--black); }
+.ah-contact__phone:hover { color: var(--accent-strong); }
+.ah-tile { background: #fff; border-color: rgba(0, 0, 0, .05); color: var(--ink); }
+.ah-tile:hover { background: #fff; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .25); }
+.ah-tile__ic { color: #fff; }
+.ah-contact__rows { border-top-color: rgba(0, 0, 0, .08); }
+.ah-contact__rows a { color: var(--ink); text-decoration-color: rgba(0, 0, 0, .25); }
+.ah-contact__rows small { color: var(--muted); }
+.ah-row-ic { background: #fff; color: var(--ink); }
