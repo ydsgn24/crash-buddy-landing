@@ -43,7 +43,7 @@
 .ah-chip {
   /* the same mint pill as "24/7 accident assistance" above the title */
   display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px 12px 12px; border-radius: 99px; /* same size as the check pills on the estimating site (.cr-chip) */
-  background: var(--accent-soft); color: var(--accent-deep); font-size: 15px; font-weight: 500; line-height: 1.2;
+  background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 400; /* grey pill, accent check — as on the careers page */ line-height: 1.2;
   opacity: 0; transform: translateY(10px); animation: ah-chip .6s cubic-bezier(.2, .8, .2, 1) forwards;
 }
 .ah-chip:nth-child(1) { animation-delay: .5s; }
