@@ -30,7 +30,8 @@
 .btn--light:hover, .btn--white:hover { background: #2a2a30; }
 
 /* header */
-.nav, .nav__menu, .mnav__top, .ah-lang--menu { background: rgba(22, 22, 26, .86); box-shadow: inset 0 0 0 1px var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.nav, .mnav__top, .ah-lang--menu { background: rgba(22, 22, 26, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+@media (max-width: 1000px) { .nav__menu { background: #16161a; } }
 .nav__link, .nav__brand, .nav__signin { color: var(--ink); }
 .nav__link:hover, .nav__toggle:hover { background: rgba(255, 255, 255, .06); }
 .nav__toggle span, .mnav__close span { background: #fff; }

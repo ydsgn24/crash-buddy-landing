@@ -272,3 +272,9 @@
   .ah-case.is-in { animation: none; }
   .ah-story, .ah-bar { transition: none; }
 }
+
+/* header: the three links sit right after the logo (not floating between logo and actions) */
+@media (min-width: 1001px) {
+  .ah .nav__links { margin: 0 auto 0 12px; }
+  .ah .nav__actions { width: auto; }
+}
