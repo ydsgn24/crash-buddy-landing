@@ -1,0 +1,75 @@
+/* Accident Help — RED on DARK (client draft).
+   Loaded after accident.css and theme-red-light.css (reuses its red tokens).
+   Graphite (not pure black) page, layered greys for cards, red only for actions and highlights. */
+:root {
+  color-scheme: dark;
+  --black: #ffffff;         /* headings */
+  --ink: #f2f2f3;
+  --text: #c4c4c9;
+  --muted: #9a9aa2;         /* 7:1 on the page, 6.5:1 on cards */
+  --white: #0b0b0d;         /* page background */
+  --surface: #16161a;       /* cards */
+  --surface-2: #1f1f24;     /* raised: pills, tabs, hover */
+  --line: rgba(255, 255, 255, .08);
+  --accent: #e5232b;        /* buttons: white text 4.6:1 */
+  --accent-hover: #f0353d;
+  --accent-strong: #ff5a5f; /* red text on dark 6.4:1 */
+  --accent-deep: #ff8a8d;
+  --accent-soft: rgba(229, 35, 43, .14);
+  --accent-line: rgba(229, 35, 43, .4);
+  --grad-from: #ff8a80;
+  --grad-to: #e5232b;
+  --dark-block: #1a0b0c;
+}
+
+/* --white is the page colour here, so everything that must stay white text gets it explicitly */
+.btn, .btn--glass, .ah-call-mini, .team-card, .cta__card, .field, .ah-contact__info,
+.tr-join__done b, .team-card__text strong { color: #fff; }
+.faq__item summary::after { filter: invert(1); }
+.btn--light, .btn--white { background: var(--surface-2); color: var(--ink); }
+.btn--light:hover, .btn--white:hover { background: #2a2a30; }
+
+/* header */
+.nav, .nav__menu, .mnav__top, .ah-lang--menu { background: rgba(22, 22, 26, .86); box-shadow: inset 0 0 0 1px var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.nav__link, .nav__brand, .nav__signin { color: var(--ink); }
+.nav__link:hover, .nav__toggle:hover { background: rgba(255, 255, 255, .06); }
+.nav__toggle span, .mnav__close span { background: #fff; }
+.mnav { background: rgba(11, 11, 13, .97); }
+.ah-lang, .ah-lang__seg { background: var(--surface-2); }
+.ah-lang a[aria-current] { background: #34343b; color: #fff; box-shadow: none; }
+.header.on-dark .nav { background: rgba(26, 11, 12, .5); }
+
+/* cards and light surfaces */
+.ah-flow__item, .ah-why li, .ah-story, .faq__item, .ah-case, .footer__card,
+.ah-swipe__btn, .ah-chips span { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.ah-story:hover, .faq__item:hover, .ah-chips label:hover span { background: var(--surface-2); }
+.ah-case__steps li { background: var(--surface-2); }
+.ah-case__tag { background: rgba(11, 11, 13, .8); color: #fff; }
+.ah-tabs { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.ah-tabs__pill, .ah-tabs:not(.has-pill) .ah-tab[aria-selected="true"] { background: #2c2c33; box-shadow: none; }
+.ah-tab[aria-selected="true"], .ah-tab:hover { color: #fff; }
+.ah-swipe__track { background: #2a2a30; }
+.footer__bottom { border-top-color: var(--line); }
+.footer__logo-sep { color: #55555c; }
+
+/* dark blocks become deep red-black so they still stand out from the graphite page */
+.team-card, .ah-contact__info { background: radial-gradient(120% 90% at 0% 100%, #3a0b0f 0%, var(--dark-block) 60%); box-shadow: inset 0 0 0 1px rgba(255, 90, 95, .12); }
+.cta__card { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* map: dark card on top, darker map tiles */
+.ah-contact__map { background: var(--surface); }
+.ah-contact__map iframe { filter: grayscale(1) invert(.9) contrast(.9) brightness(.95); }
+.ah-contact__map::after { box-shadow: inset 0 0 0 1px var(--line); }
+.ah-map-card { background: rgba(22, 22, 26, .92); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .8), inset 0 0 0 1px var(--line); }
+.ah-map-card__brand { color: #fff; }
+img[src*="logo.svg"] { filter: invert(1); }
+
+/* Get Help dialog (light card in the base styles) */
+.refer-dlg .cta__card { background: var(--surface); color: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 0 0 1px var(--line); }
+.refer-dlg .cta__title, .refer-dlg .tr-join__done-title, .refer-dlg .tr-join__done b, .refer-dlg .cta__check a { color: #fff; }
+.refer-dlg .field, .refer-dlg .field:focus { background: var(--surface-2); color: #fff; }
+.refer-dlg .field:hover { background: #26262c; }
+.refer-dlg .cta__check { color: rgba(255, 255, 255, .7); }
+.refer-dlg .cta__box { border-color: rgba(255, 255, 255, .3); background-color: transparent; }
+.refer-dlg__close, .refer-dlg__close:hover, .done-dlg .btn--glass { background: var(--surface-2); color: #fff; }
+.refer-dlg::backdrop { background: rgba(0, 0, 0, .7); }
