@@ -148,6 +148,8 @@
 .ah-contact__map { position: relative; min-height: 480px; border-radius: 24px; overflow: hidden; background: var(--surface); isolation: isolate; }
 .ah-contact__map iframe { position: absolute; left: 0; top: -170px; width: 100%; height: calc(100% + 170px); border: 0; filter: grayscale(.55) contrast(.96) brightness(1.03); }
 .ah-contact__map::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); pointer-events: none; }
+.ah-map-link { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+.ah-map-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: inherit; }
 .ah-map-card {
   position: absolute; z-index: 1; right: 20px; bottom: 36px; width: min(320px, calc(100% - 40px));
   padding: 20px; border-radius: 20px; background: rgba(255, 255, 255, .92);
