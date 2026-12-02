@@ -83,3 +83,6 @@ img[src*="logo.svg"] { filter: invert(1); }
 .cr-chip { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
 .tr-card, .tr-points li { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .tr-join__card { box-shadow: inset 0 0 0 1px rgba(255, 90, 95, .12); }
+
+/* contact card: neutral graphite here too, lifted from the page by a border */
+.ah-contact__info { background: #1a1a1e; box-shadow: inset 0 0 0 1px var(--line); }
