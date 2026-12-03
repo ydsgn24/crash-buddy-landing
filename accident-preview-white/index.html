@@ -3432,8 +3432,8 @@ a, button, input, textarea, label, summary { touch-action: manipulation; }   /* 
   .bx__nav { margin-top: 20px; }
   .bx-cta { flex-direction: column; align-items: stretch; text-align: center; padding: 28px 20px 20px; border-radius: 24px; }
   .bx-cta__t { font-size: 22px; }
-  .bx-cta__btns { flex-direction: column; }
-  .bx-cta__btns .btn { width: 100%; justify-content: center; }
+  .bx-cta__btns { display: grid; grid-template-columns: max-content; justify-content: center; }
+  .bx-cta__btns .btn { justify-content: space-between; gap: 16px; }
 }
 
 /* ---------- Insurance: the pink card writes in black and grey, like the cards on the estimating site ---------- */
@@ -3449,7 +3449,7 @@ a, button, input, textarea, label, summary { touch-action: manipulation; }   /* 
 /* both buttons in the claim card are the same size: as wide as the longer one */
 .ah-claim__cta .ah-case__btns { display: grid; grid-template-columns: max-content; justify-content: start; gap: 10px; }
 .ah-claim__cta .ah-case__btns .btn { justify-content: space-between; gap: 16px; }
-@media (max-width: 768px) { .ah-claim__cta .ah-case__btns { grid-template-columns: 1fr; } }
+
 
 /* no single word left alone on the last line */
 .lead, .section-head h2 { text-wrap: balance; }
@@ -3465,6 +3465,15 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
 /* mobile menu: the language switch sits in the top bar, before the close button */
 .mnav__lang { margin-left: auto; background: #e9eaec; }
 .mnav__lang a { padding: 8px 12px; font-size: 14px; }
+
+/* phones: buttons in the grey CTA panel and the claim card are full-size (as on the estimating site), not stretched,
+   centered and as wide as the longer one; the grey claim cards are centered like the pink one */
+@media (max-width: 768px) {
+  .bx-cta__btns .btn, .ah-claim__cta .ah-case__btns .btn { padding: 16px 24px; font-size: 16px; }
+  .ah-claim__cta .ah-case__btns { justify-content: center; }
+  .ah-claim__card { text-align: center; }
+  .ah-claim__card .ah-ic { margin-inline: auto; }
+}
 </style>
 </head>
 <body class="ah">
