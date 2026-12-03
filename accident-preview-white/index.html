@@ -3474,6 +3474,11 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
   .ah-claim__card { text-align: center; }
   .ah-claim__card .ah-ic { margin-inline: auto; }
 }
+/* phones: the footer menu in one centered column, as on the estimating site */
+@media (max-width: 768px) {
+  .ah .footer__nav { grid-template-columns: 1fr; row-gap: 32px; text-align: center; }
+  .ah .footer__col ul { align-items: center; }
+}
 </style>
 </head>
 <body class="ah">
