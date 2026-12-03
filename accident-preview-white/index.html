@@ -3462,6 +3462,9 @@ p, li, figcaption span { text-wrap: pretty; }
 html[lang="es"] .nav__actions { width: auto; gap: 14px; }
 html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
 @media (max-width: 1240px) { html[lang="es"] .ah-phone { display: none; } }
+/* mobile menu: the language switch sits in the top bar, before the close button */
+.mnav__lang { margin-left: auto; background: #e9eaec; }
+.mnav__lang a { padding: 8px 12px; font-size: 14px; }
 </style>
 </head>
 <body class="ah">
@@ -3503,6 +3506,7 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
       <span class="nav__brand-sep">|</span>
       <span>Collision</span>
     </a>
+    <span class="ah-lang mnav__lang" role="group" aria-label="Language"><a href="./" lang="en" aria-current="true">EN</a><a href="es/" lang="es">ES</a></span>
     <button class="mnav__close" type="button" aria-label="Close menu"><span></span><span></span><span></span></button>
   </div>
   <p class="mnav__label">Accident Help</p>
@@ -3517,10 +3521,6 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
   <nav class="mnav__sub" aria-label="Careers">
     <a href="https://ydsgn24.github.io/crash-buddy-landing/accident-preview-red/careers">Careers</a>
   </nav>
-  <div class="ah-lang ah-lang--menu" role="group" aria-label="Language">
-    <span class="ah-lang__label">Language</span>
-    <span class="ah-lang__seg"><a href="./" lang="en" aria-current="true">English</a><a href="es/" lang="es">Español</a></span>
-  </div>
   <a class="footer__cta mnav__signin" href="tel:+14244256999"><span class="footer__cta-text">Call (424) 425-6999</span><span class="btn__arrow" aria-hidden="true"></span></a>
   <a class="btn btn--block mnav__cta" href="#get-help">Get Help Now</a>
 </div>

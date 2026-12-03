@@ -3462,6 +3462,9 @@ p, li, figcaption span { text-wrap: pretty; }
 html[lang="es"] .nav__actions { width: auto; gap: 14px; }
 html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
 @media (max-width: 1240px) { html[lang="es"] .ah-phone { display: none; } }
+/* mobile menu: the language switch sits in the top bar, before the close button */
+.mnav__lang { margin-left: auto; background: #e9eaec; }
+.mnav__lang a { padding: 8px 12px; font-size: 14px; }
 </style>
 </head>
 <body class="ah">
@@ -3503,6 +3506,7 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
       <span class="nav__brand-sep">|</span>
       <span>Collision</span>
     </a>
+    <span class="ah-lang mnav__lang" role="group" aria-label="Idioma"><a href="../" lang="en">EN</a><a href="./" lang="es" aria-current="true">ES</a></span>
     <button class="mnav__close" type="button" aria-label="Cerrar menú"><span></span><span></span><span></span></button>
   </div>
   <p class="mnav__label">Ayuda en accidentes</p>
@@ -3517,10 +3521,6 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
   <nav class="mnav__sub" aria-label="Empleo">
     <a href="https://ydsgn24.github.io/crash-buddy-landing/accident-preview-red/careers">Empleo</a>
   </nav>
-  <div class="ah-lang ah-lang--menu" role="group" aria-label="Idioma">
-    <span class="ah-lang__label">Idioma</span>
-    <span class="ah-lang__seg"><a href="../" lang="en">English</a><a href="./" lang="es" aria-current="true">Español</a></span>
-  </div>
   <a class="footer__cta mnav__signin" href="tel:+14244256999"><span class="footer__cta-text">Llamar (424) 425-6999</span><span class="btn__arrow" aria-hidden="true"></span></a>
   <a class="btn btn--block mnav__cta" href="#get-help">Obtener ayuda</a>
 </div>
@@ -3529,7 +3529,7 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
   <!-- Hero -->
   <section class="hero ah-hero">
     <p class="ah-live"><i aria-hidden="true"></i>Asistencia en accidentes 24/7</p>
-    <h1 class="hero__title grad-text grad-v">¿Tuviste un accidente?<br><span class="hl">Nosotros nos encargamos</span><br>de lo que sigue.</h1>
+    <h1 class="hero__title grad-text grad-v">¿Tuviste un<br>accidente?<br><span class="hl">Nos encargamos</span><br>de lo que sigue.</h1>
     <p class="lead hero__lead">Grúa y reparación de colisiones en Los Ángeles y Orange County. Una llamada — nosotros nos encargamos del resto.</p>
     <div class="ah-hero__actions">
       <a class="btn" href="#get-help">Obtener ayuda</a>
