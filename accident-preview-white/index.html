@@ -3514,9 +3514,17 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
    the iframe is moved up by 170px, so the place it centres on is 85px above the box's middle */
 .ah .ah-map-pin { z-index: 1; top: calc(50% - 85px); width: 46px; height: 46px; margin: -42px 0 0 -23px; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(122, 11, 18, .35)); }
 .ah .ah-map-pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 18px; height: 6px; margin: -6px 0 0 -9px; border-radius: 50%; background: rgba(225, 29, 42, .35); z-index: -1; }
-/* the card stands above Google's logo and the "Map data / Terms" line at the bottom of the map */
-.ah .ah-map-card { bottom: 34px; }
-@media (max-width: 768px) { .ah .ah-map-card { bottom: 34px; } }
+/* the card sits at the top of the map, so Google's logo and the "Map data / Terms" line at the bottom stay free */
+.ah .ah-map-card { top: 16px; bottom: auto; }
+/* phones: the card is taller, so the map fills the whole box (its centre and our pin move down, below the card) */
+@media (max-width: 768px) {
+  .ah .ah-map-card { top: 12px; bottom: auto; }
+  .ah .ah-contact__map { min-height: 580px; }
+  .ah .ah-contact__map iframe { top: 0; height: 100%; }
+  .ah .ah-map-pin { top: 50%; }
+}
+/* the click-anywhere link stops above Google's bottom line, so "Terms" and "Report a map error" can be clicked */
+.ah .ah-map-link { bottom: 26px; }
 </style>
 </head>
 <body class="ah">
