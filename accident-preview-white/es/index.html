@@ -3473,31 +3473,31 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
 /* the click-anywhere link stops above Google's bottom line, so "Terms" and "Report a map error" can be clicked */
 .ah .ah-map-link { bottom: 26px; }
 
-/* Insurance: the line of company names. One circle = half of the track (the second list is a copy), about 40 s */
-.ins { max-width: var(--container); margin: 48px auto 0; padding: 22px 0; overflow: hidden; border-block: 1px solid rgba(0, 0, 0, .08);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.ins__track { display: flex; width: max-content; animation: ins 40s linear infinite; }
-.ins__list { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
-.ins__list li { display: flex; align-items: center; font-size: 22px; font-weight: 500; line-height: 1.3; white-space: nowrap; color: var(--muted); }
-.ins__list li::after { content: ""; width: 5px; height: 5px; margin: 0 32px; border-radius: 50%; background: #c9cace; }
+/* Insurance: the line of company names, styled exactly as the "Our clients" line on the estimating site (text only).
+   One circle = half of the track (the second list is a copy), 40 s as in the client's brief */
+.ins { --g: 64px; max-width: var(--container); margin: 40px auto 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.ins__track { display: flex; width: max-content; padding: 8px 0; animation: ins 40s linear infinite; }
+.ins__list { display: flex; flex: none; align-items: center; margin: 0; padding: 0; list-style: none; }
+.ins__list li { flex: none; margin-right: var(--g); font-size: 24px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; color: #c9cbcf; }
 .ins.is-held .ins__track { animation-play-state: paused; }
 @media (hover: hover) { .ins:hover .ins__track { animation-play-state: paused; } }
 @keyframes ins { to { transform: translateX(-50%); } }
-.ins__note { margin-top: 16px; }
+.ins__note { margin-top: 20px; }
 .ins__note + .ah-claim { margin-top: 40px; }
-@media (max-width: 768px) { .ins { margin-top: 32px; padding: 18px 0; } .ins__list li { font-size: 18px; } .ins__list li::after { margin: 0 20px; } }
+@media (max-width: 768px) { .ins { --g: 40px; margin-top: 28px; } .ins__list li { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) {
   .ins { -webkit-mask-image: none; mask-image: none; }
   .ins__track { width: auto; animation: none; }
-  .ins__list { flex: 1 1 auto; flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .ins__list { flex: 1 1 auto; flex-wrap: wrap; justify-content: center; gap: 8px 32px; }
   .ins__list[aria-hidden] { display: none; }
-  .ins__list li:last-child::after { display: none; }
+  .ins__list li { margin: 0; }
 }
 /* mobile menu: one free space between the list and the two buttons; no floating button behind the open menu */
 .mnav__call { margin-top: auto; margin-bottom: 8px; }
 .mnav__list { flex: none; padding-bottom: 24px; }
 body.menu-open .ah-bar { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) and (max-width: 768px) { .ins__list { row-gap: 4px; } .ins__list li { font-size: 15px; } .ins__list li::after { width: 4px; height: 4px; margin: 0 7px; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) { .ins__list { gap: 4px 18px; } .ins__list li { font-size: 15px; } }
 </style>
 </head>
 <body class="ah">
