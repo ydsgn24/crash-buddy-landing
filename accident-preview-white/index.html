@@ -3475,7 +3475,7 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
 
 /* Insurance: the line of company names, styled exactly as the "Our clients" line on the estimating site (text only).
    One circle = half of the track (the second list is a copy), 40 s as in the client's brief */
-.ins { --g: 64px; max-width: var(--container); margin: 40px auto 0; overflow: hidden;
+.ins { --g: 64px; max-width: var(--container); margin: 48px auto 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
 .ins__track { display: flex; width: max-content; padding: 8px 0; animation: ins 40s linear infinite; }
 .ins__list { display: flex; flex: none; align-items: center; margin: 0; padding: 0; list-style: none; }
@@ -3483,9 +3483,9 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
 .ins.is-held .ins__track { animation-play-state: paused; }
 @media (hover: hover) { .ins:hover .ins__track { animation-play-state: paused; } }
 @keyframes ins { to { transform: translateX(-50%); } }
-.ins + .ah-claim { margin-top: 40px; }
+.ah .ins + .ah-legal { margin-top: 28px; }
 .ah-claim__cta > div > span { text-wrap: balance; } /* no single word on the last line */
-@media (max-width: 768px) { .ins { --g: 40px; margin-top: 28px; } .ins__list li { font-size: 20px; } }
+@media (max-width: 768px) { .ins { --g: 40px; margin-top: 36px; } .ins__list li { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) {
   .ins { -webkit-mask-image: none; mask-image: none; }
   .ins__track { width: auto; animation: none; }
@@ -3786,12 +3786,12 @@ body.menu-open .ah-bar { visibility: hidden; }
       <h2 class="h2 grad-text grad-b">We work with all<br><span class="hl">insurance companies</span></h2>
       <p class="lead lead--604">All we need is your claim number.</p>
     </div>
-    <div class="ins"><div class="ins__track"><ul class="ins__list"><li>State Farm</li><li>GEICO</li><li>Progressive</li><li>Allstate</li><li>Farmers</li><li>USAA</li><li>Liberty Mutual</li><li>Mercury</li><li>AAA</li><li>Nationwide</li><li>Travelers</li></ul><ul class="ins__list" aria-hidden="true"><li>State Farm</li><li>GEICO</li><li>Progressive</li><li>Allstate</li><li>Farmers</li><li>USAA</li><li>Liberty Mutual</li><li>Mercury</li><li>AAA</li><li>Nationwide</li><li>Travelers</li></ul></div></div>
     <div class="ah-claim">
       <div class="ah-claim__card"><span class="ah-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></svg></span><h3>Collision claims</h3><p>Accident damage repaired in our own shop. We prepare the estimate and the repair documentation your insurer asks for.</p></div>
       <div class="ah-claim__card"><span class="ah-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.2-.6-.6-2.2z"/></svg></span><h3>Mechanical claims</h3><p>Not only collision: mechanical repairs under a claim, with the same updates by phone or text.</p></div>
       <div class="ah-claim__cta"><div><b>Have a claim number?</b><span>That’s all we need to start. Text it to us or add it to the form.</span></div><div class="ah-case__btns"><a class="btn btn--sm" href="sms:+14244256999">Text your claim number</a><a class="btn btn--sm btn--white" href="#get-help">Get Help Now</a></div></div>
     </div>
+    <div class="ins"><div class="ins__track"><ul class="ins__list"><li>State Farm</li><li>GEICO</li><li>Progressive</li><li>Allstate</li><li>Farmers</li><li>USAA</li><li>Liberty Mutual</li><li>Mercury</li><li>AAA</li><li>Nationwide</li><li>Travelers</li></ul><ul class="ins__list" aria-hidden="true"><li>State Farm</li><li>GEICO</li><li>Progressive</li><li>Allstate</li><li>Farmers</li><li>USAA</li><li>Liberty Mutual</li><li>Mercury</li><li>AAA</li><li>Nationwide</li><li>Travelers</li></ul></div></div>
     <p class="ah-legal">Company names are shown for reference only. Crash Buddy is an independent repair shop and is not affiliated with or endorsed by these companies. Coverage and approvals are decided by your insurer or warranty provider.</p>
   </section>
 
