@@ -3494,11 +3494,20 @@ html[lang="es"] .nav__link { padding-inline: 8px; font-size: 15px; }
   .ins__list li { margin: 0; }
 }
 /* mobile menu: one free space between the list and the two buttons; no floating button behind the open menu */
-.mnav__call { margin-top: auto; margin-bottom: 8px; }
-.mnav__list { flex: none; padding-bottom: 24px; }
+.mnav { overflow: hidden !important; }
+.mnav__body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 24px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
+.mnav__call { margin-bottom: 8px; }
+.mnav__list { flex: none; }
+/* shop hours: at the bottom of the free space, left edge as the list */
+.mnav__hours { flex: none; margin-top: auto; padding: 28px 8px 0; }
+.mnav__hours .mnav__label { margin: 0 0 8px; }
+.mnav__hours p:not(.mnav__label) { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.mnav__hours .mnav__line { margin-top: 8px; color: var(--ink) !important; }
 body.menu-open .ah-bar { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) and (max-width: 768px) { .ins__list { gap: 4px 18px; } .ins__list li { font-size: 15px; } }
 .ah .ah-legal { text-wrap: balance; }
+@media (max-height: 700px) { .mnav__body { padding-bottom: 16px; -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); } .mnav__body > .mnav__label { margin-top: 16px; } .mnav__hours { padding-top: 14px; } .mnav__hours p:not(.mnav__label) { font-size: 14px; line-height: 1.4; } .mnav__hours .mnav__label { margin-bottom: 6px; } }
 </style>
 </head>
 <body class="ah">
@@ -3543,6 +3552,7 @@ body.menu-open .ah-bar { visibility: hidden; }
     <span class="ah-lang mnav__lang" role="group" aria-label="Language"><a href="./" lang="en" aria-current="true">EN</a><a href="es/" lang="es">ES</a></span>
     <button class="mnav__close" type="button" aria-label="Close menu"><span></span><span></span><span></span></button>
   </div>
+  <div class="mnav__body">
   <p class="mnav__label">Accident Help</p>
   <nav class="mnav__list" aria-label="Accident Help">
     <a href="#how">How It Works</a>
@@ -3552,6 +3562,14 @@ body.menu-open .ah-bar { visibility: hidden; }
     <a href="#faq">Questions</a>
     <a href="#contact">Contact</a>
   </nav>
+  <div class="mnav__hours">
+    <p class="mnav__label">Shop hours</p>
+    <p>Mon–Fri: 10 AM – 5 PM</p>
+    <p>Sat: 10 AM – 2 PM</p>
+    <p>Sun: Closed</p>
+    <p class="mnav__line">Phone line: 24/7</p>
+  </div>
+  </div>
   <a class="btn btn--light btn--block mnav__cta mnav__call" href="tel:+14244256999">Call (424) 425-6999</a>
   <a class="btn btn--block mnav__cta" href="#get-help">Get Help Now</a>
 </div>
